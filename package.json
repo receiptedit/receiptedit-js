@@ -1,0 +1,72 @@
+{
+  "name": "receiptedit",
+  "version": "1.0.0",
+  "description": "Official client for the free ReceiptEdit API: invoice and receipt PDFs, document totals and US sales tax rates.",
+  "keywords": [
+    "invoice",
+    "receipt",
+    "pdf",
+    "invoice-generator",
+    "receipt-generator",
+    "sales-tax",
+    "vat",
+    "gst",
+    "api-client"
+  ],
+  "homepage": "https://receiptedit.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/receiptedit/receiptedit-js.git"
+  },
+  "bugs": {
+    "email": "hello@receiptedit.com"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ReceiptEdit",
+    "email": "hello@receiptedit.com",
+    "url": "https://receiptedit.com/developers"
+  },
+  "maintainers": [
+    {
+      "name": "ReceiptEdit",
+      "email": "hello@receiptedit.com",
+      "url": "https://receiptedit.com/developers"
+    }
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p test/tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

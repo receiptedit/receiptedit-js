@@ -1,0 +1,29 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. Uses npm trusted publishing (OIDC):
+# on npmjs.com, package receiptedit > Settings > Trusted publishing > GitHub Actions,
+# organization receiptedit, repository receiptedit-js, workflow publish.yml.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm test
+        env:
+          RECEIPTEDIT_BASE_URL: https://receiptedit.com
+      - run: npm publish --access public
