@@ -12,6 +12,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: [18, 20, 22, 24]
     steps:
@@ -20,8 +21,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
-      - run: npm run typecheck
-      # Mock tests plus the free live calls (no key, nothing is counted).
+      # Builds dist, then runs the mock tests and the free live calls (no key, nothing is counted).
       - run: npm test
         env:
           RECEIPTEDIT_BASE_URL: https://receiptedit.com
+      - run: npm run typecheck
